@@ -62,7 +62,7 @@ class HashTable: public Dict<V> {
 
 	//funciones dict.h
 	
-	void insert(string key, V value){
+	void insert(string key, V value) override{
 		int pos = h(key);
 
         	TableEntry<V> entry(key, value);
@@ -72,11 +72,11 @@ class HashTable: public Dict<V> {
             		throw runtime_error("La clave ya existe");
         	}
 
-        	table[pos].append(entry);
+        	table[pos].prepend(entry);
         	n++;
 	}
 
-	V search(string key){
+	V search(string key) override{
 		int pos = h(key);
 
         	TableEntry<V> buscada(key);
@@ -92,7 +92,7 @@ class HashTable: public Dict<V> {
         	return entry.value;
 	}
 
-	V remove(string key){
+	V remove(string key) override{
 		int pos = h(key);
 	
         	TableEntry<V> buscada(key);
