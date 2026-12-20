@@ -4,6 +4,9 @@ bin/testTableEntry: testTableEntry.cpp TableEntry.h
 bin/testHashTable: testHashTable.cpp HashTable.h Dict.h TableEntry.h
 	mkdir -p bin
 	g++ -o bin/testHashTable testHashTable.cpp
+bin/testBSTree: BSTree.h BSNode.h testBSTree.cpp
+	mkdir -p bin
+	g++ -o bin/testBSTree testBSTree.cpp
 
 clean:
 	rm -rf *.o *.gch *.pch bin
