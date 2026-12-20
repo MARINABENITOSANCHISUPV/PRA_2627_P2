@@ -40,10 +40,20 @@ class TableEntry {
 		}
 	}
 
+	friend bool operator<(const TableEntry<V>& te1, const TableEntry<V>& te2) {
+        	return te1.key < te2.key;
+    	}
+
+    	friend bool operator>(const TableEntry<V>& te1, const TableEntry<V>& te2) {
+        	return te1.key > te2.key;
+    	}
+
 	friend ostream& operator<<(ostream &out, const TableEntry<V> &te){
-		out << te.key <<" -> " << te.value << endl;
+		out << "('" << te.key <<"' -> " << te.value << ")";
 		return out;
 	}
+
+
 };
 
 #endif
